@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0eff8;
+    --muted: #8887a0;
+    --accent: #6c63ff;
+    --accent2: #3ecfb2;
+    --accent3: #ff6b6b;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent2);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(108,99,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,99,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(62,207,178,0.08) 0%, transparent 70%);
+    bottom: 0; left: 0;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent2);
+    border: 1px solid rgba(62,207,178,0.25);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.06em;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+  }
+  .h1-name { color: var(--text); }
+  .h1-line2 {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.25);
+  }
+  .hero-sub {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--muted);
+    margin: 1.5rem 0 2.5rem;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+  .hero-sub span { color: var(--accent); }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .btn-primary:hover { background: #7c74ff; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color 0.2s, transform 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .btn-outline:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2.5rem;
+  }
+  .stat-num {
+    font-size: 2rem; font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 2.5rem; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3.5rem;
+    line-height: 1.1;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--surface); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .skill-card {
+    background: var(--surface);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--surface2); }
+  .skill-icon {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .skill-icon::before {
+    content: '';
+    display: inline-block;
+    width: 18px; height: 1px;
+    background: var(--accent2);
+  }
+  .skill-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+  .tag-ai { background: rgba(108,99,255,0.15); color: #a8a3ff; border: 1px solid rgba(108,99,255,0.2); }
+  .tag-web { background: rgba(62,207,178,0.1); color: #6de8d0; border: 1px solid rgba(62,207,178,0.2); }
+  .tag-emb { background: rgba(255,107,107,0.1); color: #ff9999; border: 1px solid rgba(255,107,107,0.2); }
+  .tag-tool { background: rgba(255,200,100,0.1); color: #ffd080; border: 1px solid rgba(255,200,100,0.2); }
+
+  /* EXPERIENCE */
+  .exp-grid { display: grid; gap: 1.5rem; }
+  .exp-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }
+  .exp-card.current::before { background: var(--accent); }
+  .exp-card.past::before { background: var(--accent2); }
+  .exp-card.intern::before { background: var(--accent3); }
+  .exp-card:hover { border-color: var(--border2); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+  .exp-title { font-size: 1.1rem; font-weight: 700; }
+  .exp-co { color: var(--accent2); font-size: 0.85rem; font-family: var(--mono); margin-top: 3px; }
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 13.5px;
+    color: var(--muted);
+    padding: 4px 0 4px 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--accent);
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--surface); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .proj-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .proj-card:hover { transform: translateY(-4px); border-color: var(--border2); }
+  .proj-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--border2);
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+  }
+  .proj-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .proj-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .proj-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    letter-spacing: 0.04em;
+  }
+  .proj-accent {
+    position: absolute; top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 0 8px 0 80px;
+    opacity: 0.06;
+  }
+  .pa-purple { background: var(--accent); }
+  .pa-teal { background: var(--accent2); }
+  .pa-red { background: var(--accent3); }
+  .pa-amber { background: #ffc850; }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  @media (max-width: 700px) {
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding: 5rem 1.25rem 3rem; }
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); background: var(--surface2); }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .cl-email { background: rgba(108,99,255,0.15); color: var(--accent); }
+  .cl-li { background: rgba(62,207,178,0.12); color: var(--accent2); }
+  .cl-ph { background: rgba(255,200,100,0.12); color: #ffd080; }
+  .contact-link-text { flex: 1; }
+  .contact-link-label { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-bottom: 2px; }
+  .contact-link-val { font-size: 13.5px; font-weight: 500; }
+  .contact-right h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .contact-right p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .footer-right { display: flex; gap: 2rem; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">bm.sharath</div>
+  <div class="nav-links">
+    <a href="#skills">skills</a>
+    <a href="#experience">work</a>
+    <a href="#projects">projects</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">available for new roles</div>
+    <h1>
+      <div class="h1-name">BM Sharath</div>
+      <div class="h1-line2">Shivacharya</div>
+    </h1>
+    <p class="hero-sub">
+      Engineer building at the intersection of <span>AI automation</span>,
+      <span>backend systems</span>, and <span>embedded firmware</span> — from
+      9000+ deployed devices to RAG pipelines to full e-commerce platforms.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#projects">View Projects →</a>
+      <a class="btn-outline" href="#contact">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">9K<span>+</span></div>
+        <div class="stat-label">Devices deployed</div>
+      </div>
+      <div>
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Years experience</div>
+      </div>
+      <div>
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Projects shipped</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">// core skills</div>
+  <div class="section-title">What I build with</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">AI / Backend</div>
+      <h3>Intelligent Systems</h3>
+      <div class="skill-tags">
+        <span class="tag tag-ai">Python</span>
+        <span class="tag tag-ai">Flask</span>
+        <span class="tag tag-ai">FastAPI</span>
+        <span class="tag tag-ai">RAG</span>
+        <span class="tag tag-ai">FAISS</span>
+        <span class="tag tag-ai">OpenAI API</span>
+        <span class="tag tag-ai">Gemini</span>
+        <span class="tag tag-ai">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">Web / Platforms</div>
+      <h3>Web Development</h3>
+      <div class="skill-tags">
+        <span class="tag tag-web">React</span>
+        <span class="tag tag-web">JavaScript</span>
+        <span class="tag tag-web">Magento 2</span>
+        <span class="tag tag-web">Shopify</span>
+        <span class="tag tag-web">WordPress</span>
+        <span class="tag tag-web">Chrome Extensions</span>
+        <span class="tag tag-web">PHP</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">Embedded</div>
+      <h3>Firmware & Hardware</h3>
+      <div class="skill-tags">
+        <span class="tag tag-emb">C / Embedded C</span>
+        <span class="tag tag-emb">C++</span>
+        <span class="tag tag-emb">ESP32</span>
+        <span class="tag tag-emb">STM32</span>
+        <span class="tag tag-emb">Buildroot</span>
+        <span class="tag tag-emb">Yocto</span>
+        <span class="tag tag-emb">Arduino</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">Protocols & Tools</div>
+      <h3>Systems & DevOps</h3>
+      <div class="skill-tags">
+        <span class="tag tag-tool">UART / SPI / I2C</span>
+        <span class="tag tag-tool">MQTT</span>
+        <span class="tag tag-tool">WebSockets</span>
+        <span class="tag tag-tool">Git / GitLab</span>
+        <span class="tag tag-tool">Jira</span>
+        <span class="tag tag-tool">DigitalOcean</span>
+        <span class="tag tag-tool">Postman</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">// experience</div>
+  <div class="section-title">Where I've worked</div>
+  <div class="exp-grid">
+
+    <div class="exp-card current">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Freelance Engineer</div>
+          <div class="exp-co">ResoBit</div>
+        </div>
+        <div class="exp-period">Dec 2025 → Present</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Building AI blogging system combining LLM generation with RAG for contextual content</li>
+        <li>Developed and deployed Shopify e-commerce platform with full UI + payment integration</li>
+        <li>Managing cloud hosting, deployments, and updates across client environments</li>
+      </ul>
+    </div>
+
+    <div class="exp-card past">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">AI Automation Engineer & Embedded Engineer</div>
+          <div class="exp-co">Probots Electronics India Pvt Ltd</div>
+        </div>
+        <div class="exp-period">Jul 2024 → Nov 2025</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Built Loom — a RAG-based contextual chatbot for electronics e-commerce product support</li>
+        <li>Built Slate — a Chrome extension automating SEO content generation for 1000s of catalog items</li>
+        <li>Developed firmware running on 9000+ bitcoin mining devices with OTA update support</li>
+        <li>Engineered web dashboards for real-time device monitoring (power scaling, DHCP, factory reset)</li>
+        <li>Integrated Magento 2 checkout with Zoho Books for live order tracking and invoices</li>
+        <li>Contributed to Buildroot-based embedded Linux on AMLogic & CIVITEK OEM boards</li>
+      </ul>
+    </div>
+
+    <div class="exp-card intern">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Project Engineering Intern (Crestron Programmer)</div>
+          <div class="exp-co">Ivorysense Pvt Ltd</div>
+        </div>
+        <div class="exp-period">Jan 2024 → Jul 2024</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Developed touchscreen interfaces and control logic for lighting, AC, and AV automation</li>
+        <li>Built IP scanner to detect active/inactive devices within building networks</li>
+        <li>Configured Crestron VC-4 setups for enterprise AV deployments</li>
+      </ul>
+    </div>
+
+    <div class="exp-card intern">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Embedded Systems Intern</div>
+          <div class="exp-co">DRDO — CASDIC</div>
+        </div>
+        <div class="exp-period">Jun 2023 → Jul 2023</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Interfaced AGI-STK with LabVIEW for multi-emitter radar threat scenario simulation</li>
+        <li>Worked on signal detection, angle-of-arrival analysis for combat aircraft systems</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">// projects</div>
+  <div class="section-title">Things I've shipped</div>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-accent pa-teal"></div>
+      <div class="proj-num">01 — AI</div>
+      <div class="proj-name">Loom — AI Customer Support</div>
+      <div class="proj-desc">Context-aware RAG chatbot for electronics e-commerce. Uses vector retrieval + LLM generation for accurate product support responses in real time.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">RAG</span>
+        <span class="proj-tag">FAISS</span>
+        <span class="proj-tag">LLM APIs</span>
+        <span class="proj-tag">FastAPI</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-accent pa-purple"></div>
+      <div class="proj-num">02 — AI</div>
+      <div class="proj-name">Slate — SEO Content Engine</div>
+      <div class="proj-desc">Chrome extension automating high-quality product descriptions and meta tags for large catalogs. Eliminated manual overhead for thousands of electronic components.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Chrome Extension</span>
+        <span class="proj-tag">Prompt Engineering</span>
+        <span class="proj-tag">Magento 2</span>
+        <span class="proj-tag">REST API</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-accent pa-amber"></div>
+      <div class="proj-num">03 — Embedded</div>
+      <div class="proj-name">Bitcoin Miner Firmware</div>
+      <div class="proj-desc">Firmware deployed on 9000+ mining devices. OTA updates, log management, monitoring dashboards, dynamic power scaling, and Buildroot-based Linux for AMLogic/CIVITEK boards.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">C</span>
+        <span class="proj-tag">Embedded Linux</span>
+        <span class="proj-tag">Buildroot</span>
+        <span class="proj-tag">STM32</span>
+        <span class="proj-tag">OTA</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-accent pa-purple"></div>
+      <div class="proj-num">04 — E-Commerce</div>
+      <div class="proj-name">Urban Style — Fashion Platform</div>
+      <div class="proj-desc">Full SDLC ownership for a Bangalore-based fashion e-commerce launch. Requirements to deployment: theme customization, payment gateway, cloud hosting on DigitalOcean.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Shopify</span>
+        <span class="proj-tag">DigitalOcean</span>
+        <span class="proj-tag">JavaScript</span>
+        <span class="proj-tag">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-accent pa-red"></div>
+      <div class="proj-num">05 — Embedded</div>
+      <div class="proj-name">Defense Unmanned Vehicle</div>
+      <div class="proj-desc">Autonomous rover for threat detection with PIR sensors, computer vision, laser modules, wireless control, and real-time live streaming. Built for defense research applications.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">C++</span>
+        <span class="proj-tag">ESP32</span>
+        <span class="proj-tag">Computer Vision</span>
+        <span class="proj-tag">RTOS</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-accent pa-teal"></div>
+      <div class="proj-num">06 — Hardware</div>
+      <div class="proj-name">Acoustic Awareness — Xiaomi</div>
+      <div class="proj-desc">Ultrasonic sensor system for Xiaomi Mi-Homes that detects customer proximity, triggers targeted audio promotions, and logs engagement metrics for retail analytics.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Arduino</span>
+        <span class="proj-tag">Ultrasonic Sensors</span>
+        <span class="proj-tag">C</span>
+        <span class="proj-tag">Retail IoT</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-right">
+      <div class="section-label">// contact</div>
+      <h2>Let's build something together</h2>
+      <p>Open to full-time roles in AI engineering, backend development, or embedded systems. Also available for freelance projects and consulting via ResoBit.</p>
+    </div>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:bmsharathshivacharya01@gmail.com">
+        <div class="contact-link-icon cl-email">@</div>
+        <div class="contact-link-text">
+          <div class="contact-link-label">email</div>
+          <div class="contact-link-val">bmsharathshivacharya01@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/bm-sharath-sharath-shivacharya" target="_blank">
+        <div class="contact-link-icon cl-li">in</div>
+        <div class="contact-link-text">
+          <div class="contact-link-label">linkedin</div>
+          <div class="contact-link-val">bm-sharath-sharath-shivacharya</div>
+        </div>
+      </a>
+      <a class="contact-link" href="tel:+918431708550">
+        <div class="contact-link-icon cl-ph">#</div>
+        <div class="contact-link-text">
+          <div class="contact-link-label">phone</div>
+          <div class="contact-link-val">+91 84317 08550</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 BM Sharath Shivacharya — Bengaluru, India</div>
+  <div class="footer-right">
+    <a href="mailto:bmsharathshivacharya01@gmail.com">email</a>
+    <a href="https://linkedin.com/in/bm-sharath-sharath-shivacharya">linkedin</a>
+  </div>
+</footer>
+
+</body>
+</html>
