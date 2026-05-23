@@ -1,9 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BM Sharath Shivacharya | AI, Backend & Embedded Systems Engineer</title>
+<meta name="description" content="Engineer building at the intersection of AI automation, backend systems, and embedded firmware — from 9000+ deployed devices to RAG pipelines to full e-commerce platforms.">
+<meta name="keywords" content="BM Sharath Shivacharya, Sharath Shivacharya, AI Developer, Full Stack Developer, Freelance Engineer, Embedded Engineer, AI Automation, Backend Systems, Firmware Engineer, Bangalore Engineer">
+<link rel="canonical" href="https://bmsharath.vercel.app/">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bmsharath.vercel.app/">
+<meta property="og:title" content="BM Sharath Shivacharya | Portfolio">
+<meta property="og:description" content="Engineer building at the intersection of AI automation, backend systems, and embedded firmware — from 9000+ deployed devices to RAG pipelines to full e-commerce platforms.">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:title" content="BM Sharath Shivacharya | Portfolio">
+<meta property="twitter:description" content="Engineer building at the intersection of AI automation, backend systems, and embedded firmware.">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "BM Sharath Shivacharya",
+  "url": "https://bmsharath.vercel.app",
+  "jobTitle": "AI Automation & Embedded Systems Engineer",
+  "sameAs": [
+    "https://www.linkedin.com/in/bm-sharath-shivacharya"
+  ],
+  "description": "Engineer specializing in AI automation, backend systems, and embedded firmware.",
+  "knowsAbout": ["AI automation", "Backend systems", "Embedded firmware", "RAG pipelines", "React", "Python", "Embedded C"]
+}
+</script>
+
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236c63ff%22/><text y=%2275%22 x=%2222%22 font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2270%22 fill=%22white%22>S</text></svg>">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -114,7 +147,7 @@
     50% { opacity: 0.3; }
   }
   h1 {
-    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-size: clamp(2.2rem, 10vw, 5.5rem);
     font-weight: 800;
     line-height: 1.0;
     letter-spacing: -0.02em;
@@ -303,7 +336,7 @@
   #projects { background: var(--surface); }
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
   }
   .proj-card {
@@ -353,6 +386,20 @@
     border-radius: 0 8px 0 80px;
     opacity: 0.06;
   }
+  .proj-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1.25rem;
+    color: var(--accent2);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .proj-link:hover { color: var(--text); }
   .pa-purple { background: var(--accent); }
   .pa-teal { background: var(--accent2); }
   .pa-red { background: var(--accent3); }
@@ -365,14 +412,44 @@
     gap: 4rem;
     align-items: center;
   }
-  @media (max-width: 700px) {
-    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
-    nav { padding: 1rem 1.25rem; }
-    .nav-links { gap: 1.2rem; }
-    section { padding: 4rem 1.25rem; }
-    .hero { padding: 5rem 1.25rem 3rem; }
+
+  /* RESPONSIVE DESIGN */
+  @media (max-width: 1024px) {
+    section { padding: 5rem 2rem; }
+    .hero { padding: 7rem 2rem 4rem; }
   }
+
+  @media (max-width: 768px) {
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 2rem; }
+    nav { padding: 1.25rem; }
+    .nav-links { gap: 1.25rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; min-height: auto; }
+  }
+
+  @media (max-width: 480px) {
+    nav { 
+      flex-direction: column; 
+      gap: 0.75rem; 
+      padding: 1rem; 
+      text-align: center;
+    }
+    .nav-links { width: 100%; justify-content: center; gap: 1rem; }
+    .nav-logo { font-size: 11px; }
+    h1 { font-size: 2.4rem; line-height: 1.1; }
+    
+    .hero-stats { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 1.5rem; 
+    }
+    .stat-num { font-size: 1.75rem; }
+    .exp-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    footer { flex-direction: column; text-align: center; gap: 1.5rem; padding: 2rem 1rem; }
+    .footer-right { justify-content: center; }
+  }
+
   .contact-links { display: flex; flex-direction: column; gap: 1rem; }
   .contact-link {
     display: flex; align-items: center; gap: 1rem;
@@ -425,7 +502,7 @@
 <body>
 
 <nav>
-  <div class="nav-logo">bm.sharath</div>
+  <div class="nav-logo">bm.sharath.shivacharya</div>
   <div class="nav-links">
     <a href="#skills">skills</a>
     <a href="#experience">work</a>
@@ -459,7 +536,7 @@
         <div class="stat-label">Devices deployed</div>
       </div>
       <div>
-        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-num">1.5<span>+</span></div>
         <div class="stat-label">Years experience</div>
       </div>
       <div>
@@ -554,7 +631,7 @@
       <div class="exp-header">
         <div>
           <div class="exp-title">AI Automation Engineer & Embedded Engineer</div>
-          <div class="exp-co">Probots Electronics India Pvt Ltd</div>
+          <div class="exp-co"><a href="https://probots.co.in" target="_blank" style="color: inherit; text-decoration: none;">Probots Electronics India Pvt Ltd ↗</a></div>
         </div>
         <div class="exp-period">Jul 2024 → Nov 2025</div>
       </div>
@@ -610,6 +687,7 @@
       <div class="proj-num">01 — AI</div>
       <div class="proj-name">Loom — AI Customer Support</div>
       <div class="proj-desc">Context-aware RAG chatbot for electronics e-commerce. Uses vector retrieval + LLM generation for accurate product support responses in real time.</div>
+      <a href="https://probots.co.in" target="_blank" class="proj-link">Live via Probots ↗</a>
       <div class="proj-tags">
         <span class="proj-tag">Python</span>
         <span class="proj-tag">RAG</span>
@@ -651,6 +729,7 @@
       <div class="proj-num">04 — E-Commerce</div>
       <div class="proj-name">Urban Style — Fashion Platform</div>
       <div class="proj-desc">Full SDLC ownership for a Bangalore-based fashion e-commerce launch. Requirements to deployment: theme customization, payment gateway, cloud hosting on DigitalOcean.</div>
+      <a href="http://187.127.141.34:3000/in" target="_blank" class="proj-link">Staging Site ↗</a>
       <div class="proj-tags">
         <span class="proj-tag">Shopify</span>
         <span class="proj-tag">DigitalOcean</span>
@@ -676,12 +755,39 @@
       <div class="proj-accent pa-teal"></div>
       <div class="proj-num">06 — Hardware</div>
       <div class="proj-name">Acoustic Awareness — Xiaomi</div>
-      <div class="proj-desc">Ultrasonic sensor system for Xiaomi Mi-Homes that detects customer proximity, triggers targeted audio promotions, and logs engagement metrics for retail analytics.</div>
+      <div class="proj-desc">Ultrasonic sensor system for Xiaomi Mi-Homes. Used in 50+ stores across India to detect customer proximity and trigger targeted audio promotions.</div>
+      <a href="https://drive.google.com/drive/u/1/folders/1-6XNjU24CMWIGrIaf5cb7c-z5O2jL7Rf" target="_blank" class="proj-link">View Images ↗</a>
       <div class="proj-tags">
         <span class="proj-tag">Arduino</span>
         <span class="proj-tag">Ultrasonic Sensors</span>
         <span class="proj-tag">C</span>
         <span class="proj-tag">Retail IoT</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-accent pa-purple"></div>
+      <div class="proj-num">07 — Web</div>
+      <div class="proj-name">Krishala Events</div>
+      <div class="proj-desc">A WordPress website developed for an expanding event management company based in Bangalore. Focused on high-impact visual storytelling and lead generation.</div>
+      <a href="https://deeppink-monkey-922191.hostingersite.com" target="_blank" class="proj-link">Visit Site ↗</a>
+      <div class="proj-tags">
+        <span class="proj-tag">WordPress</span>
+        <span class="proj-tag">PHP</span>
+        <span class="proj-tag">UI/UX</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-accent pa-red"></div>
+      <div class="proj-num">08 — Web</div>
+      <div class="proj-name">SB Safety Equipments</div>
+      <div class="proj-desc">Leading provider of comprehensive fire protection and security solutions. Developed a high-performance static site for their 15+ years of industry expertise.</div>
+      <a href="https://sb-safety-equipments.vercel.app" target="_blank" class="proj-link">Staging Site ↗</a>
+      <div class="proj-tags">
+        <span class="proj-tag">Vercel</span>
+        <span class="proj-tag">Security Systems</span>
+        <span class="proj-tag">Building Management</span>
       </div>
     </div>
 
@@ -703,11 +809,11 @@
           <div class="contact-link-val">bmsharathshivacharya01@gmail.com</div>
         </div>
       </a>
-      <a class="contact-link" href="https://linkedin.com/in/bm-sharath-sharath-shivacharya" target="_blank">
+      <a class="contact-link" href="https://www.linkedin.com/in/bm-sharath-shivacharya" target="_blank">
         <div class="contact-link-icon cl-li">in</div>
         <div class="contact-link-text">
           <div class="contact-link-label">linkedin</div>
-          <div class="contact-link-val">bm-sharath-sharath-shivacharya</div>
+          <div class="contact-link-val">bm-sharath-shivacharya</div>
         </div>
       </a>
       <a class="contact-link" href="tel:+918431708550">
